@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AreaRectanguloApp.Views.AreaRectanguloView"
+             Title="Calculadora de Área">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Calculadora de Área de Rectángulo"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2E86C1" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Base del rectángulo:"
+                       FontSize="16" />
+                <Entry Text="{Binding BaseRectangulo}"
+                       Placeholder="Ingrese la base"
+                       Keyboard="Numeric"
+                       BackgroundColor="LightGray" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Altura del rectángulo:"
+                       FontSize="16" />
+                <Entry Text="{Binding AlturaRectangulo}"
+                       Placeholder="Ingrese la altura"
+                       Keyboard="Numeric"
+                       BackgroundColor="LightGray" />
+            </VerticalStackLayout>
+
+            <StackLayout Orientation="Horizontal"
+                         HorizontalOptions="Center"
+                         Spacing="20">
+                <Button Text="Calcular Área"
+                        Command="{Binding CalcularAreaCommand}"
+                        BackgroundColor="#28A745"
+                        TextColor="White"
+                        WidthRequest="140" />
+
+                <Button Text="Limpiar"
+                        Command="{Binding LimpiarCommand}"
+                        BackgroundColor="#DC3545"
+                        TextColor="White"
+                        WidthRequest="100" />
+            </StackLayout>
+
+            <Label Text="{Binding MensajeError}"
+                   TextColor="Red"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding MensajeError, Converter={StaticResource StringToBoolConverter}}" />
+
+            <Frame BackgroundColor="#E8F5E8"
+                   BorderColor="#28A745"
+                   CornerRadius="10"
+                   Padding="15"
+                   IsVisible="{Binding Resultado, Converter={StaticResource StringToBoolConverter}}">
+                <Label Text="{Binding Resultado}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#155724"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
